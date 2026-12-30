@@ -224,19 +224,6 @@ Run the test suite with:
 
 The current test suite contains a Spring context-load test. It requires the application's PostgreSQL and Gemini configuration to be available during the test run.
 
-## Current Demo Behavior
-
-This repository is designed as a small RAG example rather than a production-ready knowledge service:
-
-- Documents are hard-coded in `DocumentService`.
-- `saveDocuments()` runs on every request, so repeated requests may repeatedly insert demo records.
-- The endpoint is a synchronous `GET` request and does not upload or manage files.
-- There is no authentication or authorization.
-- The application has no persistence for chat history.
-- The API is limited to one path parameter and does not support request bodies or a structured query payload.
-
-For a production implementation, add a document ingestion endpoint or startup loader, deduplicate or version documents, add PostgreSQL migrations, introduce authentication, and return structured JSON responses.
-
 ## Troubleshooting
 
 ### Missing environment variable
